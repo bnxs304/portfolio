@@ -37,6 +37,15 @@ const pages = {
   },
 }
 
+function setTag(selector, create, attr, value) {
+  let element = document.querySelector(selector)
+  if (!element) {
+    element = create()
+    document.head.appendChild(element)
+  }
+  element.setAttribute(attr, value)
+}
+
 export default function DocumentMeta() {
   const location = useLocation()
 
@@ -49,10 +58,34 @@ export default function DocumentMeta() {
           description: project.summary,
         }
       : pages[location.pathname] || pages['/']
+    const url = `${profile.site}${location.pathname === '/' ? '/' : location.pathname}`
 
     document.title = page.title
-    const description = document.querySelector('meta[name="description"]')
-    if (description) description.setAttribute('content', page.description)
+    setTag('meta[name="description"]', () => {
+      const meta = document.createElement('meta')
+      meta.setAttribute('name', 'description')
+      return meta
+    }, 'content', page.description)
+    setTag('link[rel="canonical"]', () => {
+      const link = document.createElement('link')
+      link.setAttribute('rel', 'canonical')
+      return link
+    }, 'href', url)
+    setTag('meta[property="og:url"]', () => {
+      const meta = document.createElement('meta')
+      meta.setAttribute('property', 'og:url')
+      return meta
+    }, 'content', url)
+    setTag('meta[property="og:title"]', () => {
+      const meta = document.createElement('meta')
+      meta.setAttribute('property', 'og:title')
+      return meta
+    }, 'content', page.title)
+    setTag('meta[property="og:description"]', () => {
+      const meta = document.createElement('meta')
+      meta.setAttribute('property', 'og:description')
+      return meta
+    }, 'content', page.description)
   }, [location.pathname])
 
   return null

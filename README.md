@@ -31,4 +31,4 @@ API keys are not stored in this repository. Live project secrets stay in those p
 
 ## Launch notes
 
-A custom domain and public deployment are still to be added. After a domain exists, add a sitemap with absolute URLs.
+The public site is [https://bmiller.live/](https://bmiller.live/). The sitemap is `public/sitemap.xml`.

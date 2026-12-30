@@ -6,6 +6,7 @@ export const profile = {
   email: 'millerbianca304@gmail.com',
   linkedin: 'https://www.linkedin.com/in/bmillerdev',
   github: 'https://github.com/bnxs304',
+  site: 'https://bmiller.live',
   cv: '/Bianca-Miller-CV.pdf',
   availability: 'Open to graduate software engineering roles',
   intro:
@@ -394,6 +395,8 @@ export const projects = [
       'A graduate portfolio with a recruiter path, case studies, a 3D discovery map, and a Stack mini game.',
     stack: ['React', 'Vite', 'JavaScript', 'CSS', 'Three.js'],
     concepts: ['3D graphics', 'Physics', 'Information design', 'Product design'],
+    live: 'https://bmiller.live',
+    repo: 'https://github.com/bnxs304/portfolio',
     cover: '/projects/portfolio/home.png',
     gallery: [
       { src: '/projects/portfolio/home.png', alt: 'Portfolio home page with the discovery map' },
@@ -412,7 +415,7 @@ export const projects = [
       'The recruiter path stays usable without exploring the map or the game. The discovery map and Stack sit beside that path, so the advanced interaction is available without hiding the hiring information.',
     result:
       'The site presents the graduate profile, live products, and case studies, and it also shows front-end work beyond static pages: lazy-loaded 3D, labelled navigation, and a physics stacking game.',
-    note: 'This case study describes the site you are using. A custom domain and public deployment are still to be added.',
+    note: 'This case study describes the site you are using. The public site is at bmiller.live.',
     architecture: [
       { label: 'Recruiter path', detail: 'Profile, CV, GitHub, LinkedIn, education, and the connect form' },
       { label: 'Case studies', detail: 'Project data, galleries, architecture notes, and decision logs' },
@@ -423,7 +426,7 @@ export const projects = [
       'Unit tests cover project data, skill icons, universe destinations, and Stack physics.',
       'The recruiter path, work pages, contact form, map, and Stack were checked in the browser.',
       'Reduced motion and keyboard access were kept for the map and the stacking game.',
-      'A public domain and production hosting are still to be added.',
+      'The public site is served at bmiller.live.',
     ],
     log: [
       {
@@ -448,7 +451,7 @@ export const projects = [
       },
       {
         q: 'What would I change for 10,000 users?',
-        a: 'I would put the built site on a CDN, add a sitemap and analytics, keep the 3D bundle lazy, and add automated browser checks for the recruiter path, contact form, and Stack.',
+        a: 'The built site is already on a CDN at bmiller.live, with a sitemap. Next I would add analytics, keep the 3D bundle lazy, and add automated browser checks for the recruiter path, contact form, and Stack.',
       },
     ],
   },

@@ -16,6 +16,7 @@ test('recruiter profile includes CV, GitHub, LinkedIn, and contact details', () 
   assert.match(profile.github, /github.com\/bnxs304/)
   assert.match(profile.linkedin, /linkedin.com\/in\/bmillerdev/)
   assert.match(profile.email, /@/)
+  assert.equal(profile.site, 'https://bmiller.live')
 })
 
 test('flagship projects have decision logs and architecture', () => {
@@ -30,6 +31,11 @@ test('flagship projects have decision logs and architecture', () => {
 test('live flagship projects expose a public demo', () => {
   assert.equal(getProject('fan-x-charms').live, 'https://www.fanxcharms.com')
   assert.equal(getProject('aniarchive').live, 'https://www.theaniarchive.com')
+})
+
+test('the portfolio project exposes the public domain', () => {
+  assert.equal(getProject('portfolio').live, 'https://bmiller.live')
+  assert.match(getProject('portfolio').note, /bmiller\.live/)
 })
 
 test('every project has a unique slug', () => {
